@@ -1,0 +1,1 @@
+{"description":"Spending guardrails for autonomous AI agents: per-period caps, recipient allowlists, revocation, hash-chained audit log.","license":"MIT","main":"src/ledger.js","name":"agent-allowance-ledger","scripts":{"demo":"node demo.js","test":"node --test"},"type":"module","version":"0.1.0"}
