@@ -37,7 +37,8 @@ Zero dependencies, Node 18+.
 
 ```bash
 node demo.js        # scripted end-to-end demo
-node --test         # 8 unit tests
+node --test         # 11 unit tests
+node demo-did.js    # DID-keyed allowance demo
 ```
 
 Demo flow: register → spend under cap (ok) → overspend (rejected,
@@ -55,10 +56,34 @@ Demo flow: register → spend under cap (ok) → overspend (rejected,
 - **Hash-chained log** — any tampering with a past entry breaks every
   subsequent hash.
 
+## Terminal 3 DID integration
+
+Allowances can be keyed by Terminal 3 identity: `src/t3-did.js` validates
+`did:t3n:` identifiers and registers/spends/revokes with the agent DID as
+the ledger key, so caps and the hash-chained audit log are attributable to
+a verifiable DID (owner DID required for revocation). `node demo-did.js`
+shows cap enforcement keyed by DID (demo DIDs by default; set
+`T3_OWNER_DID` / `T3_AGENT_DID` to real values). `examples/t3-quickstart.ts`
+is the official ADK flow — install `@terminal3/t3n-sdk` (latest) + `tsx`,
+authenticate with `T3nClient` + `resolveTrustAnchor("testnet")`, and it
+prints your `did:t3n`.
+
+**Live testnet evidence (2026-12-15):** authenticated on T3 testnet via
+the official SDK flow above; tenant DID
+`did:t3n:c27cf8c8c973daa13c600de42da00eb670689f9f` (status `active`,
+label `testnet-dev`), dedicated contact email verified and bound to the
+DID via the SDK OTP roundtrip, and 20,000 test credits granted on
+admission (balance `available: 20000000000` micro-credits at grant).
+`node demo-did.js` with `T3_OWNER_DID`/`T3_AGENT_DID` set to this DID
+enforces the cap and verifies the audit chain. Honest status: this is
+one developer DID on testnet with granted (not earned) credits — no
+users, production usage, or traction beyond this are claimed here.
+
 ## Roadmap toward Terminal 3
 
-- Bind agent identity to a verifiable credential (Terminal 3 Agent Dev Kit)
-  so registration proves *which* agent and *whose* mandate it acts under.
+- ~~Authenticate live on T3 testnet and bind the tenant DID~~ — done
+  2026-12-15 (see evidence above); next is a separate agent DID funded
+  from the tenant balance.
 - Move the ledger into a TEE-backed contract so caps and allowlists are
   enforced even against a compromised host, with the audit log anchored
   on-chain.
