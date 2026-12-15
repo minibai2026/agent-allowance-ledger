@@ -64,3 +64,16 @@ Demo flow: register → spend under cap (ok) → overspend (rejected,
   on-chain.
 - Privacy-preserving audit views: owners see everything; counterparties
   see only their own entries.
+
+## Demo video
+
+97-second walkthrough (live `node demo.js` output): registration, normal
+spends, over-cap and non-allowlisted rejections, revocation, and the
+hash-chained audit log.
+
+[Watch the demo](https://github.com/minibai2026/agent-allowance-ledger/blob/main/demo/agent-allowance-ledger-demo.mp4)
+
+Built for the Terminal 3 Build+Scale Agent Micro Grant: governance, trust and
+security guardrails for agents that spend real budgets — designed to plug into
+identity + TEE platforms so an owner sets policy once and the agent can never
+exceed it, with a public log anyone can verify.
