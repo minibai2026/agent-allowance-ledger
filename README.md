@@ -37,7 +37,7 @@ Zero dependencies, Node 18+.
 
 ```bash
 node demo.js        # scripted end-to-end demo
-node --test         # 11 unit tests
+node --test         # 13 unit tests
 node demo-did.js    # DID-keyed allowance demo
 ```
 
@@ -78,6 +78,17 @@ admission (balance `available: 20000000000` micro-credits at grant).
 enforces the cap and verifies the audit chain. Honest status: this is
 one developer DID on testnet with granted (not earned) credits — no
 users, production usage, or traction beyond this are claimed here.
+
+## Analytics proof
+
+`src/analytics.js` (`analyticsForLedger(ledger)`) summarizes the
+hash-chained audit log per agent DID — attempts, approvals, rejections by
+reason, approved micro-units, unique agent DIDs, and whether the chain
+verifies — so usage reported to reviewers is derived from the tamper-evident
+log, not hand-written numbers. `node demo-did.js` prints this JSON after the
+cap-enforcement demo. An empty log reports all zeros: no usage is invented.
+
+Write-up: [Giving AI agents a spending allowance they can't raise themselves](https://dev.to/minibai2026/giving-ai-agents-a-spending-allowance-they-cant-raise-themselves-370p) (Dev.to, 2026-12-15).
 
 ## Roadmap toward Terminal 3
 
