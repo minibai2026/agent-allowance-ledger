@@ -79,6 +79,17 @@ enforces the cap and verifies the audit chain. Honest status: this is
 one developer DID on testnet with granted (not earned) credits — no
 users, production usage, or traction beyond this are claimed here.
 
+**Separate agent DID (2026-12-17):** a second, distinct agent identity
+`did:t3n:06625734750f41e128055d665475b188425d894e` was authenticated live
+on T3 testnet via the same SDK flow (handshake + authenticate; no extra
+dev-tenant credits claimed for it), so owner and agent are now different
+DIDs as in the real deployment model. `T3_OWNER_DID=<tenant DID>
+T3_AGENT_DID=<agent DID> node demo-did.js` registers the agent DID under
+the owner DID, approves a 6-unit spend, rejects a 5-unit overspend
+(`over_period_cap`), verifies the audit chain, and prints the analytics
+proof keyed by the agent DID. Still honest testnet-only status: two
+self-operated DIDs, no external users claimed.
+
 ## Analytics proof
 
 `src/analytics.js` (`analyticsForLedger(ledger)`) summarizes the
@@ -93,8 +104,10 @@ Write-up: [Giving AI agents a spending allowance they can't raise themselves](ht
 ## Roadmap toward Terminal 3
 
 - ~~Authenticate live on T3 testnet and bind the tenant DID~~ — done
-  2026-12-15 (see evidence above); next is a separate agent DID funded
-  from the tenant balance.
+  2026-12-15 (see evidence above).
+- ~~Separate agent DID distinct from the owner/tenant DID~~ — done
+  2026-12-17 (see evidence above); next is funding agent operations from
+  the tenant balance.
 - Move the ledger into a TEE-backed contract so caps and allowlists are
   enforced even against a compromised host, with the audit log anchored
   on-chain.
