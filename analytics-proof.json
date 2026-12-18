@@ -1,0 +1,89 @@
+{
+  "kind": "agent-allowance-ledger/analytics-proof",
+  "version": 1,
+  "generatedAt": "2026-12-18T14:57:20.867Z",
+  "network": "testnet",
+  "ownerDid": "did:t3n:c27cf8c8c973daa13c600de42da00eb670689f9f",
+  "agentDid": "did:t3n:06625734750f41e128055d665475b188425d894e",
+  "note": "Self-operated testnet DIDs; no external users claimed.",
+  "analytics": {
+    "generatedFrom": "hash-chained audit log",
+    "chainValid": true,
+    "uniqueAgentIds": 1,
+    "totals": {
+      "attempts": 3,
+      "approved": 1,
+      "rejected": 2,
+      "approvedMicroUnits": 6000000,
+      "rejectedByReason": {
+        "over_period_cap": 1,
+        "not_allowlisted": 1
+      }
+    },
+    "perAgent": [
+      {
+        "agentId": "did:t3n:06625734750f41e128055d665475b188425d894e",
+        "registrations": 1,
+        "revocations": 0,
+        "attempts": 3,
+        "approved": 1,
+        "rejected": 2,
+        "approvedMicroUnits": 6000000,
+        "rejectedByReason": {
+          "over_period_cap": 1,
+          "not_allowlisted": 1
+        }
+      }
+    ]
+  },
+  "auditLog": [
+    {
+      "seq": 1,
+      "type": "register",
+      "agentId": "did:t3n:06625734750f41e128055d665475b188425d894e",
+      "recipient": null,
+      "amount": null,
+      "result": "ok",
+      "reason": null,
+      "at": 1797605840867,
+      "prevHash": "GENESIS",
+      "hash": "c54d7c403b2cfaa69cda096e6d40ac675ff8a42776e2d82e7a715f3483339208"
+    },
+    {
+      "seq": 2,
+      "type": "spend",
+      "agentId": "did:t3n:06625734750f41e128055d665475b188425d894e",
+      "recipient": "api.vendor.example",
+      "amount": 6000000,
+      "result": "ok",
+      "reason": null,
+      "at": 1797605840867,
+      "prevHash": "c54d7c403b2cfaa69cda096e6d40ac675ff8a42776e2d82e7a715f3483339208",
+      "hash": "95e4222449230c806288863100ae53f90e62492a3a625eef0d394646c105607d"
+    },
+    {
+      "seq": 3,
+      "type": "spend",
+      "agentId": "did:t3n:06625734750f41e128055d665475b188425d894e",
+      "recipient": "api.vendor.example",
+      "amount": 5000000,
+      "result": "rejected",
+      "reason": "over_period_cap",
+      "at": 1797605840867,
+      "prevHash": "95e4222449230c806288863100ae53f90e62492a3a625eef0d394646c105607d",
+      "hash": "0b9febd4b0765aed3bbe723209fa2cfce646eb12cc54ab19d8c1021271e9ada4"
+    },
+    {
+      "seq": 4,
+      "type": "spend",
+      "agentId": "did:t3n:06625734750f41e128055d665475b188425d894e",
+      "recipient": "unknown.vendor.example",
+      "amount": 1000000,
+      "result": "rejected",
+      "reason": "not_allowlisted",
+      "at": 1797605840867,
+      "prevHash": "0b9febd4b0765aed3bbe723209fa2cfce646eb12cc54ab19d8c1021271e9ada4",
+      "hash": "56c8b385bde03277ed65143fd33148033ed8e3afbd8a2c32523097d972ba448d"
+    }
+  ]
+}
