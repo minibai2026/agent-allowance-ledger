@@ -37,7 +37,7 @@ Zero dependencies, Node 18+.
 
 ```bash
 node demo.js        # scripted end-to-end demo
-node --test         # 13 unit tests
+node --test         # 14 unit tests
 node demo-did.js    # DID-keyed allowance demo
 ```
 
@@ -98,6 +98,13 @@ reason, approved micro-units, unique agent DIDs, and whether the chain
 verifies — so usage reported to reviewers is derived from the tamper-evident
 log, not hand-written numbers. `node demo-did.js` prints this JSON after the
 cap-enforcement demo. An empty log reports all zeros: no usage is invented.
+
+A submittable proof artifact is committed at `analytics-proof.json`
+(generated 2026-12-18 with the real owner/agent testnet DIDs above via
+`examples/export-analytics-proof.js`): provenance metadata, the per-DID
+summary, and the full hash-chained audit log, so a reviewer can recompute
+every number. It honestly labels itself self-operated testnet activity —
+no external users are claimed.
 
 Write-up: [Giving AI agents a spending allowance they can't raise themselves](https://dev.to/minibai2026/giving-ai-agents-a-spending-allowance-they-cant-raise-themselves-370p) (Dev.to, 2026-12-15).
 
