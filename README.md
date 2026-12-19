@@ -90,6 +90,14 @@ the owner DID, approves a 6-unit spend, rejects a 5-unit overspend
 proof keyed by the agent DID. Still honest testnet-only status: two
 self-operated DIDs, no external users claimed.
 
+**Credits actually consumed (re-verified 2026-12-19):** owner tenant
+still `active` (`testnet-dev`), agent DID re-authenticated live, and
+`getBalance()` reported `available: 19959840650` micro-credits against
+the 20,000,000,000 granted on admission — i.e. 40,159,350 micro-credits
+(≈40.16 test credits) consumed by real SDK operations (handshakes,
+authentication, tenant/OTP transactions) across the two DIDs above.
+Testnet only; no external users or production usage claimed.
+
 ## Analytics proof
 
 `src/analytics.js` (`analyticsForLedger(ledger)`) summarizes the
