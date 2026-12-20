@@ -37,8 +37,9 @@ Zero dependencies, Node 18+.
 
 ```bash
 node demo.js        # scripted end-to-end demo
-node --test         # 14 unit tests
+node --test         # 18 unit tests
 node demo-did.js    # DID-keyed allowance demo
+node examples/verify-analytics-proof.js   # independently verify the proof
 ```
 
 Demo flow: register → spend under cap (ok) → overspend (rejected,
@@ -90,12 +91,13 @@ the owner DID, approves a 6-unit spend, rejects a 5-unit overspend
 proof keyed by the agent DID. Still honest testnet-only status: two
 self-operated DIDs, no external users claimed.
 
-**Credits actually consumed (re-verified 2026-12-19):** owner tenant
+**Credits actually consumed (re-verified 2026-12-20):** owner tenant
 still `active` (`testnet-dev`), agent DID re-authenticated live, and
-`getBalance()` reported `available: 19959840650` micro-credits against
-the 20,000,000,000 granted on admission — i.e. 40,159,350 micro-credits
-(≈40.16 test credits) consumed by real SDK operations (handshakes,
-authentication, tenant/OTP transactions) across the two DIDs above.
+`getBalance()` reported `available: 19939760975` micro-credits against
+the 20,000,000,000 granted on admission — i.e. 60,239,025 micro-credits
+(≈60.24 test credits) consumed by real SDK operations (handshakes,
+authentication, tenant/OTP transactions) across the two DIDs above
+(≈40.16 on 2026-12-19, growing with each day's live verification runs).
 Testnet only; no external users or production usage claimed.
 
 ## Analytics proof
@@ -113,6 +115,13 @@ A submittable proof artifact is committed at `analytics-proof.json`
 summary, and the full hash-chained audit log, so a reviewer can recompute
 every number. It honestly labels itself self-operated testnet activity —
 no external users are claimed.
+
+Reviewers don't have to take the exporter's word for it:
+`node examples/verify-analytics-proof.js` (backed by `src/verify-proof.js`)
+recomputes the SHA-256 hash chain and the per-DID analytics from the
+embedded audit log alone and fails (exit 1) if the claimed numbers were
+inflated, an entry was tampered with, or an entry was deleted — all three
+attacks are covered by unit tests. The committed proof verifies `VALID`.
 
 Write-up: [Giving AI agents a spending allowance they can't raise themselves](https://dev.to/minibai2026/giving-ai-agents-a-spending-allowance-they-cant-raise-themselves-370p) (Dev.to, 2026-12-15).
 
