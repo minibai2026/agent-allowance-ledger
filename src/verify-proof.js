@@ -17,6 +17,9 @@ function hashEntry(prevHash, entry) {
     entry.result,
     entry.reason ?? "",
     entry.at,
+    // detail only enters the payload when present, so entries written
+    // before policy_update existed keep their original hashes.
+    ...(entry.detail ? [entry.detail] : []),
   ].join("|");
   return createHash("sha256").update(payload).digest("hex");
 }
