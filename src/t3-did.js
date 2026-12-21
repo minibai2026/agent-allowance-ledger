@@ -13,3 +13,4 @@ export function registerDidAgent(ledger,{did,owner,capPerPeriod,periodMs,perTxCa
 }
 export function spendAsDid(ledger,did,recipient,amount){ assertT3Did(did); return ledger.spend(did,recipient,amount); }
 export function revokeDidAgent(ledger,did,byOwnerDid){ assertT3Did(did); assertT3Did(byOwnerDid); return ledger.revoke(did,byOwnerDid); }
+export function updateDidPolicy(ledger,did,byOwnerDid,policy){ assertT3Did(did); assertT3Did(byOwnerDid); return ledger.updatePolicy(did,byOwnerDid,policy); }
