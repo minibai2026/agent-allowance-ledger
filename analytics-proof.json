@@ -1,7 +1,7 @@
 {
   "kind": "agent-allowance-ledger/analytics-proof",
   "version": 1,
-  "generatedAt": "2026-12-18T14:57:20.867Z",
+  "generatedAt": "2026-12-21T14:58:00.349Z",
   "network": "testnet",
   "ownerDid": "did:t3n:c27cf8c8c973daa13c600de42da00eb670689f9f",
   "agentDid": "did:t3n:06625734750f41e128055d665475b188425d894e",
@@ -25,6 +25,7 @@
         "agentId": "did:t3n:06625734750f41e128055d665475b188425d894e",
         "registrations": 1,
         "revocations": 0,
+        "policyUpdates": 1,
         "attempts": 3,
         "approved": 1,
         "rejected": 2,
@@ -45,9 +46,10 @@
       "amount": null,
       "result": "ok",
       "reason": null,
-      "at": 1797605840867,
+      "detail": null,
+      "at": 1797865080348,
       "prevHash": "GENESIS",
-      "hash": "c54d7c403b2cfaa69cda096e6d40ac675ff8a42776e2d82e7a715f3483339208"
+      "hash": "10a43cfbe580eed54016f59f84636f68edec7dbd9ee9bacfefdc19af467d08d8"
     },
     {
       "seq": 2,
@@ -57,9 +59,10 @@
       "amount": 6000000,
       "result": "ok",
       "reason": null,
-      "at": 1797605840867,
-      "prevHash": "c54d7c403b2cfaa69cda096e6d40ac675ff8a42776e2d82e7a715f3483339208",
-      "hash": "95e4222449230c806288863100ae53f90e62492a3a625eef0d394646c105607d"
+      "detail": null,
+      "at": 1797865080348,
+      "prevHash": "10a43cfbe580eed54016f59f84636f68edec7dbd9ee9bacfefdc19af467d08d8",
+      "hash": "db6dcba4389bfedb0475df50de914970299298e0448e84fd48916b942545041f"
     },
     {
       "seq": 3,
@@ -69,9 +72,10 @@
       "amount": 5000000,
       "result": "rejected",
       "reason": "over_period_cap",
-      "at": 1797605840867,
-      "prevHash": "95e4222449230c806288863100ae53f90e62492a3a625eef0d394646c105607d",
-      "hash": "0b9febd4b0765aed3bbe723209fa2cfce646eb12cc54ab19d8c1021271e9ada4"
+      "detail": null,
+      "at": 1797865080348,
+      "prevHash": "db6dcba4389bfedb0475df50de914970299298e0448e84fd48916b942545041f",
+      "hash": "572fb8042165d3a37394e507f64fed24e405a77e48c72e8a5b8e29aa7eab299f"
     },
     {
       "seq": 4,
@@ -81,9 +85,23 @@
       "amount": 1000000,
       "result": "rejected",
       "reason": "not_allowlisted",
-      "at": 1797605840867,
-      "prevHash": "0b9febd4b0765aed3bbe723209fa2cfce646eb12cc54ab19d8c1021271e9ada4",
-      "hash": "56c8b385bde03277ed65143fd33148033ed8e3afbd8a2c32523097d972ba448d"
+      "detail": null,
+      "at": 1797865080348,
+      "prevHash": "572fb8042165d3a37394e507f64fed24e405a77e48c72e8a5b8e29aa7eab299f",
+      "hash": "dbd690d702d65e96c2bfd04dd2c0a59648b090f9fab493ec5f7cc483f6808d9f"
+    },
+    {
+      "seq": 5,
+      "type": "policy_update",
+      "agentId": "did:t3n:06625734750f41e128055d665475b188425d894e",
+      "recipient": null,
+      "amount": null,
+      "result": "ok",
+      "reason": null,
+      "detail": "perTxCap:6000000->3000000",
+      "at": 1797865080349,
+      "prevHash": "dbd690d702d65e96c2bfd04dd2c0a59648b090f9fab493ec5f7cc483f6808d9f",
+      "hash": "8ae6f6ddd167a426f1061f352ec8584a34e0ae548c789c4249a6a82591d550c3"
     }
   ]
 }
