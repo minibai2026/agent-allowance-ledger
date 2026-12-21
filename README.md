@@ -28,6 +28,13 @@ much, and how often — and a record they can audit afterwards.
    after an incident. `verifyAuditLog()` recomputes the chain.
 4. **Revoke** — the owner can revoke an agent instantly; revocation is
    itself a logged event, and later spends are rejected as `revoked`.
+5. **Update policy** — the owner (never the agent) can change the period
+   cap, per-transaction cap, or allowlist live via `updatePolicy()` /
+   `updateDidPolicy()`, without re-registering. Each change is a
+   hash-chained `policy_update` audit entry whose detail (old → new) is
+   covered by the entry hash, so rewriting history breaks verification.
+   Lowering the cap below what was already spent blocks further spends
+   that period.
 
 Periods roll automatically; unused allowance does not accumulate.
 
@@ -37,7 +44,7 @@ Zero dependencies, Node 18+.
 
 ```bash
 node demo.js        # scripted end-to-end demo
-node --test         # 18 unit tests
+node --test         # 21 unit tests
 node demo-did.js    # DID-keyed allowance demo
 node examples/verify-analytics-proof.js   # independently verify the proof
 ```
@@ -91,14 +98,15 @@ the owner DID, approves a 6-unit spend, rejects a 5-unit overspend
 proof keyed by the agent DID. Still honest testnet-only status: two
 self-operated DIDs, no external users claimed.
 
-**Credits actually consumed (re-verified 2026-12-20):** owner tenant
+**Credits actually consumed (re-verified 2026-12-21):** owner tenant
 still `active` (`testnet-dev`), agent DID re-authenticated live, and
-`getBalance()` reported `available: 19939760975` micro-credits against
-the 20,000,000,000 granted on admission — i.e. 60,239,025 micro-credits
-(≈60.24 test credits) consumed by real SDK operations (handshakes,
+`getBalance()` reported `available: 19919681300` micro-credits against
+the 20,000,000,000 granted on admission — i.e. 80,318,700 micro-credits
+(≈80.32 test credits) consumed by real SDK operations (handshakes,
 authentication, tenant/OTP transactions) across the two DIDs above
-(≈40.16 on 2026-12-19, growing with each day's live verification runs).
-Testnet only; no external users or production usage claimed.
+(≈40.16 on 2026-12-19, ≈60.24 on 2026-12-20, growing with each day's
+live verification runs). Testnet only; no external users or production
+usage claimed.
 
 ## Analytics proof
 
@@ -110,10 +118,11 @@ log, not hand-written numbers. `node demo-did.js` prints this JSON after the
 cap-enforcement demo. An empty log reports all zeros: no usage is invented.
 
 A submittable proof artifact is committed at `analytics-proof.json`
-(generated 2026-12-18 with the real owner/agent testnet DIDs above via
-`examples/export-analytics-proof.js`): provenance metadata, the per-DID
-summary, and the full hash-chained audit log, so a reviewer can recompute
-every number. It honestly labels itself self-operated testnet activity —
+(regenerated 2026-12-21 with the real owner/agent testnet DIDs above via
+`examples/export-analytics-proof.js`, now including an owner
+`policy_update` tightening the per-transaction cap): provenance metadata,
+the per-DID summary, and the full hash-chained audit log, so a reviewer
+can recompute every number. It honestly labels itself self-operated testnet activity —
 no external users are claimed.
 
 Reviewers don't have to take the exporter's word for it:
