@@ -3,7 +3,7 @@
 //   node examples/export-analytics-proof.js [output-path]
 import { writeFileSync } from "node:fs";
 import { AllowanceLedger } from "../src/ledger.js";
-import { registerDidAgent, spendAsDid } from "../src/t3-did.js";
+import { registerDidAgent, spendAsDid, updateDidPolicy } from "../src/t3-did.js";
 import { buildAnalyticsProof } from "../src/proof.js";
 
 const U = 1_000_000;
@@ -22,6 +22,9 @@ registerDidAgent(ledger, {
 spendAsDid(ledger, agent, "api.vendor.example", 6 * U); // ok
 spendAsDid(ledger, agent, "api.vendor.example", 5 * U); // over_period_cap
 spendAsDid(ledger, agent, "unknown.vendor.example", 1 * U); // not_allowlisted
+// Owner tightens policy live (hash-chained policy_update entry): the agent
+// cannot do this itself, and the change is covered by the audit hash.
+updateDidPolicy(ledger, agent, owner, { perTxCap: 3 * U });
 const proof = buildAnalyticsProof(ledger, { ownerDid: owner, agentDid: agent });
 writeFileSync(out, JSON.stringify(proof, null, 2) + "\n");
 console.log(`wrote ${out}: chainValid=${proof.analytics.chainValid} ` +
