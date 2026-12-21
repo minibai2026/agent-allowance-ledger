@@ -7,12 +7,13 @@ export function summarizeAnalytics(entries, { chainValid = null } = {}) {
   const rejectedByReason = {};
   for (const e of entries) {
     const a = (perAgent[e.agentId] ??= {
-      agentId: e.agentId, registrations: 0, revocations: 0,
+      agentId: e.agentId, registrations: 0, revocations: 0, policyUpdates: 0,
       attempts: 0, approved: 0, rejected: 0, approvedMicroUnits: 0,
       rejectedByReason: {},
     });
     if (e.type === "register") a.registrations++;
     else if (e.type === "revoke") a.revocations++;
+    else if (e.type === "policy_update") a.policyUpdates++;
     else if (e.type === "spend") {
       attempts++; a.attempts++;
       if (e.result === "ok") {
