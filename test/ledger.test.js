@@ -87,3 +87,38 @@ test("audit log hash chain verifies and detects tampering", () => {
   assert.equal(log[0].type, "register");
   assert.equal(log.at(-1).type, "revoke");
 });
+
+test("owner can update policy; agent/foreigners cannot raise the cap", () => {
+  const { ledger } = setup();
+  assert.throws(() => ledger.updatePolicy("agent-research-01", "agent-research-01", { capPerPeriod: 999 * U }), /only the owner/);
+  assert.throws(() => ledger.updatePolicy("agent-research-01", "someone-else", { allowlist: ["evil.example"] }), /only the owner/);
+  const entry = ledger.updatePolicy("agent-research-01", "owner-jamie", { capPerPeriod: 30 * U, allowlist: ["api.openai.example"] });
+  assert.equal(entry.type, "policy_update");
+  assert.match(entry.detail, /capPerPeriod:50000000->30000000/);
+  assert.equal(ledger.allowance("agent-research-01").capPerPeriod, 30 * U);
+  // removed recipient is now rejected; chain (incl. detail) still verifies
+  assert.equal(ledger.spend("agent-research-01", "data.vendor.example", 1 * U).reason, REJECT.NOT_ALLOWLISTED);
+  assert.equal(ledger.verifyAuditLog(), true);
+});
+
+test("lowering cap below already-spent blocks further spends; invalid policy throws without logging", () => {
+  const { ledger } = setup();
+  assert.equal(ledger.spend("agent-research-01", "api.openai.example", 20 * U).ok, true);
+  ledger.updatePolicy("agent-research-01", "owner-jamie", { capPerPeriod: 15 * U });
+  assert.equal(ledger.spend("agent-research-01", "api.openai.example", 1 * U).reason, REJECT.OVER_PERIOD_CAP);
+  const before = ledger.auditLog().length;
+  assert.throws(() => ledger.updatePolicy("agent-research-01", "owner-jamie", { capPerPeriod: 0 }));
+  assert.throws(() => ledger.updatePolicy("agent-research-01", "owner-jamie", {}));
+  assert.throws(() => ledger.updatePolicy("ghost", "owner-jamie", { capPerPeriod: 1 * U }));
+  assert.equal(ledger.auditLog().length, before);
+});
+
+test("tampering with a policy_update detail breaks chain verification", async () => {
+  const { verifyAuditEntries } = await import("../src/verify-proof.js");
+  const { ledger } = setup();
+  ledger.updatePolicy("agent-research-01", "owner-jamie", { perTxCap: 5 * U });
+  const log = ledger.auditLog();
+  assert.equal(verifyAuditEntries(log).valid, true);
+  log.at(-1).detail = "perTxCap:20000000->999000000";
+  assert.equal(verifyAuditEntries(log).valid, false);
+});
