@@ -98,15 +98,15 @@ the owner DID, approves a 6-unit spend, rejects a 5-unit overspend
 proof keyed by the agent DID. Still honest testnet-only status: two
 self-operated DIDs, no external users claimed.
 
-**Credits actually consumed (re-verified 2026-12-22):** owner tenant
+**Credits actually consumed (re-verified 2026-12-23):** owner tenant
 still `active` (`testnet-dev`), agent DID re-authenticated live, and
-`getBalance()` reported `available: 19899601625` micro-credits against
-the 20,000,000,000 granted on admission — i.e. 100,398,375 micro-credits
-(≈100.40 test credits) consumed by real SDK operations (handshakes,
+`getBalance()` reported `available: 19879521950` micro-credits against
+the 20,000,000,000 granted on admission — i.e. 120,478,050 micro-credits
+(≈120.48 test credits) consumed by real SDK operations (handshakes,
 authentication, tenant/OTP transactions) across the two DIDs above
 (≈40.16 on 2026-12-19, ≈60.24 on 2026-12-20, ≈80.32 on 2026-12-21,
-growing with each day's live verification runs). Testnet only; no
-external users or production usage claimed.
+≈100.40 on 2026-12-22, growing with each day's live verification runs).
+Testnet only; no external users or production usage claimed.
 
 ## Analytics proof
 
